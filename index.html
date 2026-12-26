@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة المطابقة التنظيمية 2026 - طنجة أصيلة (TA-26)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #0ea5e9;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; color: #fff; }
+    h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--accent); }
+    p.muted { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat .val { font-size: 1.35rem; font-weight: 700; color: var(--accent-2); }
+    .stat .lbl { font-size: 0.82rem; color: var(--muted); }
+    .domain-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .domain-header {
+      background: var(--card-2);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .domain-body { padding: 14px 16px; }
+    .indicator {
+      border-bottom: 1px dashed var(--border);
+      padding: 12px 0;
+    }
+    .indicator:last-child { border-bottom: none; }
+    .ind-title { font-weight: 600; margin-bottom: 8px; }
+    .ind-controls {
+      display: grid;
+      grid-template-columns: 150px 130px 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 680px) {
+      .ind-controls { grid-template-columns: 1fr; }
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--accent-2); color: #082f49; }
+    .btn-warn { background: var(--warn); color: #451a03; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(16,185,129,0.15);
+      color: #6ee7b7;
+    }
+    .note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: #fde68a;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>استمارة التشخيص والمطابقة التنظيمية — 2026</h1>
+      <p class="muted">الجمعية المحلية لشركات صرف العملات طنجة–أصيلة | الفئة أ (مرجع مكتب الصرف - تعليمات 15 يونيو 2026)</p>
+      <div class="stats">
+        <div class="stat"><div class="val" id="scoreTotal">0</div><div class="lbl">مجموع النقاط</div></div>
+        <div class="stat"><div class="val" id="scorePct">0%</div><div class="lbl">نسبة المطابقة</div></div>
+        <div class="stat"><div class="val" id="answeredCount">0 / 60</div><div class="lbl">المؤشرات المعبأة</div></div>
+        <div class="stat"><div class="val" id="alertsCount">0</div><div class="lbl">تنبيهات حرجة</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. بطاقة تعريف الشركة</h2>
+      <div class="grid">
+        <div>
+          <label for="companyCode">الرمز (TA-26)</label>
+          <select id="companyCode"></select>
+        </div>
+        <div>
+          <label for="companyName">اسم الشركة</label>
+          <input id="companyName" type="text" placeholder="مثال: AHLEN CHANGE" required />
+        </div>
+        <div>
+          <label for="managerName">المسير / مسؤول المطابقة</label>
+          <input id="managerName" type="text" placeholder="الاسم الكامل" />
+        </div>
+        <div>
+          <label for="evalDate">تاريخ التقييم</label>
+          <input id="evalDate" type="date" />
+        </div>
+        <div>
+          <label for="companyEmail">البريد الإلكتروني للشركة</label>
+          <input id="companyEmail" type="email" placeholder="contact@company.ma" />
+        </div>
+        <div>
+          <label for="appsScriptUrl">رابط Google Apps Script (اختياري للحفظ التلقائي)</label>
+          <input id="appsScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+      </div>
+    </div>
+
+    <div id="domainsContainer"></div>
+
+    <div class="card">
+      <h2>2. الاختلالات ذات الأولوية والملاحظات الختامية</h2>
+      <div class="grid">
+        <div>
+          <label><input type="checkbox" id="alertLicense" /> غياب أو انتهاء الاعتماد</label>
+        </div>
+        <div>
+          <label><input type="checkbox" id="alertThreshold" /> تجاوز سقف السيولة / عدم التوثيق</label>
+        </div>
+        <div>
+          <label><input type="checkbox" id="alertSarf" /> خلل في التصريح بمنصة SARF</label>
+        </div>
+        <div>
+          <label><input type="checkbox" id="alertAml" /> إخلال جسيم بمكافحة غسل الأموال (LBC-FT)</label>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <label for="finalNotes">ملاحظات عامة وخطة التصحيح المقترحة</label>
+        <textarea id="finalNotes" placeholder="أدخل أهم الإجراءات التصحيحية والآجال..."></textarea>
+      </div>
+      <div class="note-box">
+        تنبيه مؤسسي: هذه الاستمارة أداة مرافقة وتحضير للتفتيش للجمعية المحلية، ولا تغني عن مراقبة مكتب الصرف ولا تُعد شهادة اعتماد رسمية.
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="button" id="sendEmailBtn">إرسال عبر البريد إلى الجمعية (alscta1@gmail.com)</button>
+        <button class="btn-secondary" type="button" id="sendSheetBtn">إرسال إلى Google Sheets (Apps Script)</button>
+        <button class="btn-warn" type="button" id="exportJsonBtn">تحميل نسخة JSON</button>
+        <button class="btn-ghost" type="button" id="saveDraftBtn">حفظ مسودة محلية</button>
+        <button class="btn-ghost" type="button" onclick="window.print()">طباعة / PDF</button>
+      </div>
+      <p class="muted" id="statusMsg" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <script>
+    const COMPANIES = [
+      ["TA-26-001","AHLEN CHANGE"],["TA-26-002","AJOUAD CHANGE"],["TA-26-003","AL BARAKA CHANGE"],
+      ["TA-26-004","AL HIKMA CHANGE"],["TA-26-005","AL KAWKAB CHANGE"],["TA-26-006","AL MANAR CHANGE"],
+      ["TA-26-007","ALAMIA CHANGE"],["TA-26-008","ALLAL EL FASSI CHANGE"],["TA-26-009","ATLAS CHANGE"],
+      ["TA-26-010","BAB AL BAHR CHANGE"],["TA-26-011","BENANI CHANGE"],["TA-26-012","BOUGHAZ CHANGE"],
+      ["TA-26-013","BRANES CHANGE"],["TA-26-014","CAP SPARTEL CHANGE"],["TA-26-015","CASABLANCA CHANGE"],
+      ["TA-26-016","CENTRE VILLE CHANGE"],["TA-26-017","CHARAF CHANGE"],["TA-26-018","DETROIT CHANGE"],
+      ["TA-26-019","EL ANDALOUS CHANGE"],["TA-26-020","EL WIFAQ CHANGE"],["TA-26-021","ETOILE CHANGE"],
+      ["TA-26-022","EURO CHANGE"],["TA-26-023","FAKHR CHANGE"],["TA-26-024","GIBRALTAR CHANGE"],
+      ["TA-26-025","HARBOUR CHANGE"],["TA-26-026","IBERIA CHANGE"],["TA-26-027","ISTIQLAL CHANGE"],
+      ["TA-26-028","KASBAH CHANGE"],["TA-26-029","MALABATA CHANGE"],["TA-26-030","MARINA EXCHANGE"],
+      ["TA-26-031","MASTER CHANGE"],["TA-26-032","MED - CHANGE"],["TA-26-033","MONACO EXCHANGE"],
+      ["TA-26-034","MOZART CHANGE"],["TA-26-035","PANORAMA CHANGE SARL"],["TA-26-036","PERLA CHANGE"],
+      ["TA-26-037","PLACE 9 AVRIL CHANGE"],["TA-26-038","PLACE MEDINA CHANGE"],["TA-26-039","PLANETE CHANGE"],
+      ["TA-26-040","RACHID CHANGE"],["TA-26-041","RANSY CHANGE"],["TA-26-042","S&N EXCHANGE"],
+      ["TA-26-043","SARAFAT AIDA VILLAGE"],["TA-26-044","SOCIETE ASSARF"],["TA-26-045","SOCIETE COSTA DEL SOL EXCHANGE"],
+      ["TA-26-046","SOCIETE DETROIT CHANGE"],["TA-26-047","SOCIETE EL BAHJA"],["TA-26-048","SOCIETE FARO CHANGE"],
+      ["TA-26-049","SOCIETE NORD CHANGE"],["TA-26-050","SOCIETE RIF CHANGE"],["TA-26-051","SOCIETE TANGER MED"],
+      ["TA-26-052","SOUK CHANGE"],["TA-26-053","TARIK CHANGE"],["TA-26-054","UNIVERS CHANGE"],
+      ["TA-26-055","ZELLAKA CHANGE"]
+    ];
+
+    const DOMAINS = [
+      ["A", "الحوكمة والاعتماد والتنظيم", 8],
+      ["B", "مكافحة غسل الأموال وتمويل الإرهاب (LBC-FT)", 12],
+      ["C", "منصة SARF والعمليات والتوثيق", 10],
+      ["D", "السيولة والحدود التنظيمية والخزينة", 8],
+      ["E", "الرقابة الداخلية والتدقيق", 6],
+      ["F", "أمن المعلومات وحماية المعطيات", 6],
+      ["G", "الموارد البشرية والتكوين المستمر", 5],
+      ["H", "العلاقة مع الزبناء والشفافية والأرشيف", 5]
+    ];
+
+    const codeSelect = document.getElementById("companyCode");
+    const nameInput = document.getElementById("companyName");
+    codeSelect.innerHTML = `<option value="">اختر الرمز...</option>` +
+      COMPANIES.map(([code, name]) => `<option value="${code}" data-name="${name}">${code} — ${name}</option>`).join("");
+    codeSelect.addEventListener("change", () => {
+      const opt = codeSelect.selectedOptions[0];
+      if (opt && opt.dataset.name && !nameInput.value) {
+        nameInput.value = opt.dataset.name;
+      }
+      updateSummary();
+    });
+
+    const container = document.getElementById("domainsContainer");
+    let idx = 1;
+    DOMAINS.forEach(([code, title, count]) => {
+      const card = document.createElement("div");
+      card.className = "domain-card";
+      let itemsHtml = "";
+      for (let i = 1; i <= count; i++) {
+        const id = `q_${idx}`;
+        itemsHtml += `
+          <div class="indicator">
+            <div class="ind-title">${idx}. مؤشر ${code}-${i}: تحقق من مدى الالتزام والتوثيق ضمن المجال ${code}</div>
+            <div class="ind-controls">
+              <select class="score-select" data-id="${id}" onchange="updateSummary()">
+                <option value="">التنقيط (0-4)</option>
+                <option value="0">0 - غير مطابق</option>
+                <option value="1">1 - ضعيف جداً</option>
+                <option value="2">2 - جزئي</option>
+                <option value="3">3 - جيد</option>
+                <option value="4">4 - مطابق بالكامل</option>
+                <option value="NA">غير قابل للتطبيق</option>
+              </select>
+              <select class="proof-select" data-id="${id}">
+                <option value="">الإثبات</option>
+                <option value="نعم">نعم (متوفر)</option>
+                <option value="لا">لا (غير متوفر)</option>
+              </select>
+              <input class="note-input" data-id="${id}" type="text" placeholder="ملاحظة أو مبرر (إلزامي عند 0-2 أو NA)" />
+            </div>
+          </div>`;
+        idx++;
+      }
+      card.innerHTML = `
+        <div class="domain-header" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
+          <strong>المجال ${code}: ${title}</strong>
+          <span class="badge">${count} مؤشرات</span>
+        </div>
+        <div class="domain-body">${itemsHtml}</div>`;
+      container.appendChild(card);
+    });
+
+    document.getElementById("evalDate").value = new Date().toISOString().slice(0, 10);
+
+    function collectPayload() {
+      const indicators = [];
+      let total = 0, maxScore = 0, answered = 0;
+      document.querySelectorAll(".score-select").forEach(sel => {
+        const id = sel.dataset.id;
+        const val = sel.value;
+        const proof = document.querySelector(`.proof-select[data-id="${id}"]`).value;
+        const note = document.querySelector(`.note-input[data-id="${id}"]`).value.trim();
+        if (val !== "") {
+          answered++;
+          if (val !== "NA") {
+            total += Number(val);
+            maxScore += 4;
+          }
+        }
+        indicators.push({ id, score: val, proof, note });
+      });
+      const alerts = [
+        document.getElementById("alertLicense").checked && "غياب/انتهاء الاعتماد",
+        document.getElementById("alertThreshold").checked && "تجاوز سقف السيولة",
+        document.getElementById("alertSarf").checked && "خلل منصة SARF",
+        document.getElementById("alertAml").checked && "إخلال LBC-FT"
+      ].filter(Boolean);
+
+      const pct = maxScore > 0 ? ((total / maxScore) * 100).toFixed(1) : "0.0";
+      return {
+        submittedAt: new Date().toISOString(),
+        companyCode: codeSelect.value,
+        companyName: nameInput.value.trim(),
+        managerName: document.getElementById("managerName").value.trim(),
+        evalDate: document.getElementById("evalDate").value,
+        companyEmail: document.getElementById("companyEmail").value.trim(),
+        summary: { totalScore: total, maxScore, percentage: pct, answered, alerts },
+        finalNotes: document.getElementById("finalNotes").value.trim(),
+        indicators
+      };
+    }
+
+    function updateSummary() {
+      const p = collectPayload();
+      document.getElementById("scoreTotal").textContent = `${p.summary.totalScore} / ${p.summary.maxScore || 240}`;
+      document.getElementById("scorePct").textContent = `${p.summary.percentage}%`;
+      document.getElementById("answeredCount").textContent = `${p.summary.answered} / 60`;
+      document.getElementById("alertsCount").textContent = p.summary.alerts.length;
+    }
+
+    function saveDraft() {
+      const p = collectPayload();
+      localStorage.setItem("ta26_draft_" + (p.companyCode || "default"), JSON.stringify(p));
+      document.getElementById("statusMsg").textContent = "تم حفظ المسودة محلياً على هذا الجهاز.";
+    }
+
+    document.getElementById("saveDraftBtn").addEventListener("click", saveDraft);
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const p = collectPayload();
+      const blob = new Blob([JSON.stringify(p, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${p.companyCode || "TA-26"}-conformite-2026.json`;
+      a.click();
+    });
+
+    document.getElementById("sendEmailBtn").addEventListener("click", () => {
+      const p = collectPayload();
+      if (!p.companyName) {
+        alert("يرجى إدخال اسم الشركة قبل الإرسال.");
+        return;
+      }
+      const subject = encodeURIComponent(`[${p.companyCode || "TA-26"}] استمارة المطابقة 2026 - ${p.companyName}`);
+      const body = encodeURIComponent(
+        `الجمعية المحلية لشركات صرف العملات طنجة-أصيلة\n` +
+        `الشركة: ${p.companyName} (${p.companyCode})\n` +
+        `المسير: ${p.managerName}\n` +
+        `التاريخ: ${p.evalDate}\n` +
+        `النتيجة: ${p.summary.totalScore}/${p.summary.maxScore} (${p.summary.percentage}%)\n` +
+        `المؤشرات المعبأة: ${p.summary.answered}/60\n` +
+        `تنبيهات حرجة: ${p.summary.alerts.join("، ") || "لا يوجد"}\n` +
+        `ملاحظات: ${p.finalNotes || "—"}`
+      );
+      window.location.href = `mailto:alscta1@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("sendSheetBtn").addEventListener("click", async () => {
+      const url = document.getElementById("appsScriptUrl").value.trim();
+      const p = collectPayload();
+      if (!url) {
+        alert("أدخل رابط Google Apps Script أولاً، أو استخدم زر الإرسال عبر البريد.");
+        return;
+      }
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(p)
+        });
+        document.getElementById("statusMsg").textContent = "تم إرسال البيانات إلى Google Sheets بنجاح.";
+      } catch (e) {
+        document.getElementById("statusMsg").textContent = "تعذر الإرسال المباشر، يرجى التحقق من رابط Apps Script.";
+      }
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>
