@@ -243,7 +243,8 @@
       </div>
       <div class="actions">
         <button class="btn btn-wa" type="button" id="sendWaBtn">إرسال عبر واتساب (WhatsApp)</button>
-        <button class="btn btn-mail" type="button" id="sendMailBtn">إرسال إلى بريد الجمعية (alscta1@gmail.com)</button>
+        <button class="btn btn-mail" type="button" id="sendMailBtn">إرسال إلى بريد الجمعية (alscta1@gmail.com)<button class="btn" type="button" id="sendSheetsBtn">إرسال تلقائي إلى لوحة القيادة</button>
+
       </div>
     </section>
 
@@ -252,6 +253,7 @@
 
   <script>
     const CODES = Array.from({ length: 55 }, (_, i) => `TA-26-${String(i + 1).padStart(3, "0")}`);
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwoIJhJwdQcAN6TTmMTQjFC-k1xK9xt6AvIAlXLFDiwi2g8VUpcJWesWSYT-ZFVJH5L/exec";
 
     const PARTS = [
       {
