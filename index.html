@@ -73,7 +73,15 @@
       margin-bottom: 14px;
       box-shadow: 0 6px 20px rgba(15,23,42,0.08);
     }
-    .prog-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
+    .prog-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
     .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
     .bar > div { height: 100%; width: 0%; background: var(--brand); transition: width 0.25s; }
     .parts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 0.8rem; }
@@ -159,7 +167,7 @@
         <strong>الإطار التنظيمي — المرحلة الأولى (الأيام 1 - 15):</strong> تقييم منظم عبر ثلاثة أطراف: رب الشركة/المسير، مسؤول الامتثال، والمستخدمون وأعوان الشبابيك.
       </div>
       <div class="privacy">
-        <strong>السرية المهنية:</strong> تُعالج معطيات هذه الاستمارة في سرية تامة ومنطلقة من طرف قطب التنظيم والامتثال لأغراض التأطير والتكوين فقط، ولا تُنشر أي معطى فردي يخص أي شركة.
+        <strong>السرية المهنية:</strong> تُعالج معطيات هذه الاستمارة وفق الرمز التعريفي فقط (TA-26-XXX) دون ذكر أسماء الشركات، وتُستعمل لأغراض التأطير والتكوين والإحصاء المجمع فقط.
       </div>
     </section>
 
@@ -177,16 +185,12 @@
     </div>
 
     <section class="card">
-      <h2>بطاقة التعريف والمعطيات العامة</h2>
-      <p class="muted">تعبئة الرمز السري والمعطيات الأساسية لضمان الخصوصية وتسهيل التجميع الإحصائي.</p>
+      <h2>بطاقة التعريف المرمّزة</h2>
+      <p class="muted">يُعتمد الرمز التعريفي فقط لضمان الخصوصية الكاملة؛ لا تظهر أسماء الشركات في أي موضع.</p>
       <div class="grid-2">
         <div>
-          <label for="companyCode">الرمز السري للشركة (TA-26-001 إلى TA-26-055)</label>
+          <label for="companyCode">الرمز التعريفي (إلزامي)</label>
           <select id="companyCode"></select>
-        </div>
-        <div>
-          <label for="companyName">اسم الشركة (مطابق لملف المتابعة)</label>
-          <input id="companyName" type="text" placeholder="يُملأ تلقائياً أو يُدخل يدوياً" />
         </div>
         <div>
           <label for="cityZone">المدينة / المنطقة</label>
@@ -209,17 +213,17 @@
           <input id="staffCount" type="number" min="1" placeholder="مثال: 8" />
         </div>
       </div>
-      <p class="muted" style="margin-top:10px;">يُستحسن الاعتماد على الرمز السري (TA-26-XXX) عند إرسال الملخص لحماية خصوصية الشركة.</p>
     </section>
 
     <div id="partsContainer"></div>
 
     <section class="card">
       <h2>مؤشرات الجاهزية ومشاركة التقرير</h2>
-      <p class="muted">احتساب فوري للجاهزية (نعم = 100%، جزئياً = 50%، لا = 0%) مع إمكانية المعاينة أو الطباعة أو الإرسال عبر البريد وواتساب.</p>
+      <p class="muted">احتساب فوري للجاهزية (نعم = 100%، جزئياً = 50%، لا = 0%) مع إرسال مرمّز بالرمز فقط.</p>
       <div class="actions">
         <button class="btn btn-ghost" type="button" id="previewBtn">معاينة الملخص</button>
         <button class="btn btn-ghost" type="button" id="copyBtn">نسخ الملخص</button>
+        <button class="btn btn-ghost" type="button" id="exportJsonBtn">تصدير JSON (بالرمز)</button>
         <button class="btn btn-ghost" type="button" onclick="window.print()">طباعة</button>
         <button class="btn btn-ghost" type="button" id="resetBtn">إعادة ضبط</button>
       </div>
@@ -243,32 +247,11 @@
       </div>
     </section>
 
-    <footer>الجمعية المحلية لشركات صرف العملات (طنجة–أصيلة) — استمارة التشخيص الموحدة ثلاثية الأجزاء</footer>
+    <footer>الجمعية المحلية لشركات صرف العملات (طنجة–أصيلة) — استمارة التشخيص الموحدة (بالرمز فقط)</footer>
   </div>
 
   <script>
-    const COMPANIES = [
-      ["TA-26-001","AHLEN CHANGE"],["TA-26-002","AL IZDIHAR CHANGE"],["TA-26-003","AMANE CHANGE"],
-      ["TA-26-004","AYA CASH"],["TA-26-005","BEETHOVEN CHANGE"],["TA-26-006","BEST CHANGE"],
-      ["TA-26-007","BRANES CHANGE"],["TA-26-008","BUREAU D'ASSISTANCE AUX OPERATIONS DE CHANGE"],
-      ["TA-26-009","BUREAU DE CHANGE AL HIJRA"],["TA-26-010","BUREAU DE CHANGE CHEFCHAOUEN"],
-      ["TA-26-011","BUREAU DE CHANGE EL YASSINI"],["TA-26-012","BUREAU DE CHANGE MARHABA"],
-      ["TA-26-013","BUREAU DE CHANGES DU DETROIT"],["TA-26-014","CAMBIO MED"],["TA-26-015","CENTER EXCHANGE"],
-      ["TA-26-016","CHANGE - NAHDA"],["TA-26-017","CHANGE AL AKSSA"],["TA-26-018","CHANGE AL NIL"],
-      ["TA-26-019","CHANGE ATTAQUOI"],["TA-26-020","CHANGE TANGER MED"],["TA-26-021","CHAOUEN BUREAU DE CHANGE"],
-      ["TA-26-022","DELTA CHANGE"],["TA-26-023","EURO AMANA"],["TA-26-024","GOLDEN CHANGE"],
-      ["TA-26-025","JEKAL"],["TA-26-026","KIKI CHANGE"],["TA-26-027","KRONA CHANGE"],
-      ["TA-26-028","LUX MALL CHANGE"],["TA-26-029","MALABATA WORLD MONEX"],["TA-26-030","MARINA EXCHANGE"],
-      ["TA-26-031","MASTER CHANGE"],["TA-26-032","MED - CHANGE"],["TA-26-033","MONACO EXCHANGE"],
-      ["TA-26-034","MOZART CHANGE"],["TA-26-035","PANORAMA CHANGE SARL"],["TA-26-036","PERLA CHANGE"],
-      ["TA-26-037","PLACE 9 AVRIL CHANGE"],["TA-26-038","PLACE MEDINA CHANGE"],["TA-26-039","PLANETE CHANGE"],
-      ["TA-26-040","RACHID CHANGE"],["TA-26-041","RANSY CHANGE"],["TA-26-042","S&N EXCHANGE"],
-      ["TA-26-043","SARAFAT AIDA VILLAGE"],["TA-26-044","SOCIETE ASSARF"],["TA-26-045","SOCIETE COSTA DEL SOL EXCHANGE"],
-      ["TA-26-046","SOCIETE MATARO CHANGE"],["TA-26-047","STE OMAR AFRIQUIA"],["TA-26-048","STE SALIM CASH"],
-      ["TA-26-049","STE TANGEROISE DE CHANGE"],["TA-26-050","TADLAOUI CHANGE"],["TA-26-051","TANJA AL MADINA CHANGE"],
-      ["TA-26-052","TANJA MARINA BAY EXCHANGE"],["TA-26-053","TEMCO FINANCIAL SERVICES"],["TA-26-054","WIDIANE CHANGE"],
-      ["TA-26-055","ZELLAKA CHANGE"]
-    ];
+    const CODES = Array.from({ length: 55 }, (_, i) => `TA-26-${String(i + 1).padStart(3, "0")}`);
 
     const PARTS = [
       {
@@ -332,14 +315,8 @@
 
     const state = {};
     const codeSelect = document.getElementById("companyCode");
-    const nameInput = document.getElementById("companyName");
-
-    codeSelect.innerHTML = `<option value="">اختر الرمز السري...</option>` +
-      COMPANIES.map(([c, n]) => `<option value="${c}" data-name="${n}">${c} — ${n}</option>`).join("");
-    codeSelect.addEventListener("change", () => {
-      const opt = codeSelect.selectedOptions[0];
-      if (opt && opt.dataset.name) nameInput.value = opt.dataset.name;
-    });
+    codeSelect.innerHTML = `<option value="">اختر الرمز...</option>` +
+      CODES.map(c => `<option value="${c}">${c}</option>`).join("");
 
     document.getElementById("fillDate").value = new Date().toISOString().slice(0, 10);
 
@@ -397,8 +374,9 @@
       const overall = Math.round((m1.pct + m2.pct + m3.pct) / 3);
       return (
         `الجمعية المحلية لشركات صرف العملات (طنجة–أصيلة)\n` +
-        `الرمز: ${codeSelect.value || "غير محدد"} | الشركة: ${nameInput.value || "غير محدد"}\n` +
+        `الرمز: ${codeSelect.value || "غير محدد"}\n` +
         `المدينة: ${document.getElementById("cityZone").value} | التاريخ: ${document.getElementById("fillDate").value}\n` +
+        `الشبابيك: ${document.getElementById("branchesCount").value || "—"} | المستخدمون: ${document.getElementById("staffCount").value || "—"}\n` +
         `الإكمال: ${totalAns}/24 | مؤشر الجاهزية العام: ${overall}%\n` +
         `- الجزء 1 (الإدارة): ${m1.pct}% (${m1.answered}/8)\n` +
         `- الجزء 2 (الامتثال): ${m2.pct}% (${m2.answered}/8)\n` +
@@ -429,7 +407,24 @@
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
       await navigator.clipboard?.writeText(buildSummary());
-      alert("تم نسخ الملخص.");
+      alert("تم نسخ الملخص (بالرمز فقط).");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = {
+        code: codeSelect.value || "UNSPECIFIED",
+        city: document.getElementById("cityZone").value,
+        date: document.getElementById("fillDate").value,
+        branches: document.getElementById("branchesCount").value,
+        staff: document.getElementById("staffCount").value,
+        metrics: { p1: partMetrics("p1"), p2: partMetrics("p2"), p3: partMetrics("p3") },
+        answers: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${payload.code}-diagnostic-2026.json`;
+      a.click();
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
@@ -446,7 +441,8 @@
     });
 
     document.getElementById("sendMailBtn").addEventListener("click", () => {
-      const sub = encodeURIComponent(`[${codeSelect.value || "TA-26"}] التشخيص الموحد - ${nameInput.value || ""}`);
+      const code = codeSelect.value || "TA-26";
+      const sub = encodeURIComponent(`[${code}] التشخيص الموحد 2026`);
       const body = encodeURIComponent(buildSummary());
       window.location.href = `mailto:alscta1@gmail.com?subject=${sub}&body=${body}`;
     });
