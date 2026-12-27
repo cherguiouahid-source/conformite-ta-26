@@ -466,16 +466,18 @@ if (sendSheetsBtn) {
     const overall = Math.round((m1.pct + m2.pct + m3.pct) / 3);
 
     const payload = {
-      code,
-      city: document.getElementById("cityZone")?.value || "",
-      date: document.getElementById("fillDate")?.value || "",
-      branches: document.getElementById("branchesCount")?.value || "",
-      staff: document.getElementById("staffcount")?.value || "",
-      completion: `${totalAns}/24`,
-      overall,
-      parts: { p1: m1, p2: m2, p3: m3 },
-      answers: state
-    };
+  code,
+  city: document.getElementById("cityZone")?.value || "",
+  date: document.getElementById("fillDate")?.value || "",
+  branches: document.getElementById("branchesCount")?.value || "",
+  staff: document.getElementById("staffcount")?.value || "",
+  windows: document.getElementById("branchesCount")?.value || "",
+  users: document.getElementById("staffcount")?.value || "",
+  completion: `${totalAns}/24`,
+  overall,
+  parts: { p1: m1, p2: m2, p3: m3 },
+  answers: state
+};
 
     const oldText = sendSheetsBtn.textContent;
     sendSheetsBtn.disabled = true;
