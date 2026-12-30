@@ -48,7 +48,7 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .field { margin-bottom: 14px; }
     label.q-title { display: block; font-weight: 600; margin-bottom: 6px; }
-    input[type="text"], input[type="date"], input[type="url"], select {
+    input[type="text"], input[type="date"], select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -124,15 +124,11 @@
       <div id="questionsContainer"></div>
 
       <div class="section">
-        <h2>إعداد الإرسال الاختياري إلى Google Sheets (Apps Script)</h2>
-        <div class="field">
-          <label class="q-title" for="webhookUrl">رابط Web App (اختياري)</label>
-          <input id="webhookUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
-        </div>
+        <h2>إرسال الاستمارة وحفظ النسخة</h2>
         <div class="actions">
-          <button type="submit" class="btn-primary">حساب المؤشر وحفظ النتيجة</button>
-          <button type="button" id="exportCsvBtn" class="btn-outline">تصدير CSV</button>
-          <button type="button" id="exportJsonBtn" class="btn-outline">تصدير JSON</button>
+          <button type="submit" class="btn-primary">حساب المؤشر وإرسال الاستمارة</button>
+          <button type="button" id="exportCsvBtn" class="btn-outline">تصدير CSV (احتياطي)</button>
+          <button type="button" id="exportJsonBtn" class="btn-outline">تصدير JSON (احتياطي)</button>
           <button type="reset" class="btn-secondary">إعادة تعيين</button>
         </div>
         <div id="formError" class="err">يرجى استكمال الحقول الإلزامية والتأكد من عدم تجاوز 3 اختيارات في السؤال 20.</div>
@@ -143,6 +139,9 @@
   </div>
 
   <script>
+    // ضع رابط Google Apps Script (Web App) هنا بين علامتي التنصيص عندما تجهزه
+    const WEBHOOK_URL = "";
+
     const COMPANY_CODES = Array.from({ length: 55 }, (_, i) =>
       `TA-26-${String(i + 1).padStart(3, "0")}`
     );
@@ -345,15 +344,21 @@
       const d = collectData();
       const box = document.getElementById("summaryBox");
       box.style.display = "block";
-      box.innerHTML = `<strong>تم احتساب مؤشر الجاهزية الذاتية: ${d.readinessIndex}%</strong> (الرمز: ${d.companyCode}). يمكنك الآن تصدير الملف بصيغة CSV أو JSON.`;
-      const url = document.getElementById("webhookUrl").value.trim();
-      if (url) {
+      box.innerHTML = `<strong>تم احتساب مؤشر الجاهزية الذاتية: ${d.readinessIndex}%</strong> (الرمز: ${d.companyCode}).`;
+      if (WEBHOOK_URL) {
         try {
-          await fetch(url, { method: "POST", mode: "no-cors", body: JSON.stringify(d) });
-          box.innerHTML += `<br/>تم إرسال النسخة إلى الرابط المحدد.`;
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(d)
+          });
+          box.innerHTML += `<br/>✅ تم إرسال الاستمارة بنجاح إلى سجل الجمعية.`;
         } catch (_) {
-          box.innerHTML += `<br/>تعذر الإرسال المباشر؛ احتفظ بنسخة CSV/JSON.`;
+          box.innerHTML += `<br/>⚠️ تعذر الإرسال المباشر؛ يرجى استعمال زر <strong>تصدير CSV (احتياطي)</strong> وإرساله للإدارة.`;
         }
+      } else {
+        box.innerHTML += `<br/>ℹ️ يمكنك الآن حفظ نسختك عبر زر <strong>تصدير CSV (احتياطي)</strong> أو <strong>تصدير JSON (احتياطي)</strong>.`;
       }
     });
   </script>
