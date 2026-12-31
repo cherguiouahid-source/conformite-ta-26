@@ -545,4 +545,219 @@
           <div class="options-list">
             <label class="option-item"><input type="checkbox" name="q20" value="إعداد دليل عملي لمسؤول الامتثال" /> إعداد دليل عملي لمسؤول الامتثال</label>
             <label class="option-item"><input type="checkbox" name="q20" value="توفير نماذج موحدة لخريطة المخاطر وتقارير المراقبة" /> توفير نماذج موحدة لخريطة المخاطر وتقارير المراقبة</label>
-            <label class="option-
+            <label class="option-item"><input type="checkbox" name="q20" value="تنظيم لقاءات مهنية لتبادل التجارب" /> تنظيم لقاءات مهنية لتبادل التجارب</label>
+            <label class="option-item"><input type="checkbox" name="q20" value="توفير مواكبة تقنية وقانونية" /> توفير مواكبة تقنية وقانونية</label>
+            <label class="option-item"><input type="checkbox" name="q20" value="تنظيم محاكاة للزيارات الرقابية" /> تنظيم محاكاة للزيارات الرقابية</label>
+            <label class="option-item"><input type="checkbox" name="q20" value="إنشاء مكتبة رقمية للنصوص والمراجع المهنية" /> إنشاء مكتبة رقمية للنصوص والمراجع المهنية</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="q20_other" class="field-label">21-ب. اقتراحات أخرى للدعم (اختياري)</label>
+          <textarea id="q20_other" name="q20_other" rows="2"></textarea>
+        </div>
+      </section>
+
+      <!-- إرسال الاستمارة وحفظ النسخة -->
+      <section class="card">
+        <h2>إرسال الاستمارة وحفظ النسخة</h2>
+        <div class="actions">
+          <button type="submit" class="btn-primary">حساب المؤشر وإرسال الاستمارة</button>
+          <button type="button" class="btn-secondary" id="exportCsvBtn">تصدير CSV (احتياطي)</button>
+          <button type="button" class="btn-secondary" id="exportJsonBtn">تصدير JSON (احتياطي)</button>
+          <button type="reset" class="btn-danger" id="resetBtn">إعادة تعيين</button>
+        </div>
+        <div class="status-box" id="submitStatus"></div>
+        <div class="result-box" id="resultBox"></div>
+      </section>
+    </form>
+  </div>
+
+  <script>
+    // رابط Google Apps Script Web App المدمج
+    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz3iXQ_UxWtmG1jHsuhvdlD9nBkgQLKGFG2fJ5ZA1khgGyOKNituGnXfhDIeneoYb9lcw/exec";
+
+    // تحديث عداد اختيارات السؤال 20 (بحد أقصى 3)
+    const q19Boxes = document.querySelectorAll('input[name="q19"]');
+    const q19Count = document.getElementById("q19Count");
+    q19Boxes.forEach(cb => {
+      cb.addEventListener("change", () => {
+        const checked = document.querySelectorAll('input[name="q19"]:checked');
+        if (checked.length > 3) {
+          cb.checked = false;
+        }
+        q19Count.textContent = document.querySelectorAll('input[name="q19"]:checked').length;
+      });
+    });
+
+    function getRadioVal(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : "";
+    }
+
+    function getCheckedVals(name) {
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+    }
+
+    function calculateReadinessIndex() {
+      const scoredInputs = document.querySelectorAll('input[type="radio"][data-score]:checked');
+      if (scoredInputs.length === 0) return 0;
+      let sum = 0;
+      scoredInputs.forEach(el => { sum += Number(el.getAttribute("data-score")); });
+      return Math.round(sum / scoredInputs.length);
+    }
+
+    function validateRequired() {
+      const dateInput = document.getElementById("fill_date");
+      const emailInput = document.getElementById("company_email");
+      const cityVal = getRadioVal("city");
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      let valid = true;
+      document.getElementById("dateError").style.display = dateInput.value ? "none" : "block";
+      if (!dateInput.value) valid = false;
+
+      const emailOk = emailRegex.test(emailInput.value.trim());
+      document.getElementById("emailError").style.display = emailOk ? "none" : "block";
+      if (!emailOk) valid = false;
+
+      document.getElementById("cityError").style.display = cityVal ? "none" : "block";
+      if (!cityVal) valid = false;
+
+      return valid;
+    }
+
+    function collectPayload() {
+      return {
+        companyEmail: document.getElementById("company_email").value.trim(),
+        fillDate: document.getElementById("fill_date").value,
+        city: getRadioVal("city"),
+        readinessIndex: calculateReadinessIndex(),
+        answers: {
+          q1: getRadioVal("q1"),
+          q2: getRadioVal("q2"),
+          q3: getRadioVal("q3"),
+          q4: getRadioVal("q4"),
+          q5: getRadioVal("q5"),
+          q6: getRadioVal("q6"),
+          q7: getRadioVal("q7"),
+          q8: getRadioVal("q8"),
+          q9: getRadioVal("q9"),
+          q10: getRadioVal("q10"),
+          q11: getRadioVal("q11"),
+          q12: getRadioVal("q12"),
+          q13: getRadioVal("q13"),
+          q14: getRadioVal("q14"),
+          q15: getRadioVal("q15"),
+          q16_oc: getRadioVal("q16_oc"),
+          q17_oc: getRadioVal("q17_oc"),
+          q18_oc: getRadioVal("q18_oc"),
+          q16: getRadioVal("q16"),
+          q17: getRadioVal("q17"),
+          q18: getRadioVal("q18"),
+          q19: getCheckedVals("q19"),
+          q19_other: document.getElementById("q19_other").value.trim(),
+          q20: getCheckedVals("q20"),
+          q20_other: document.getElementById("q20_other").value.trim()
+        }
+      };
+    }
+
+    document.getElementById("diagnosticForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateRequired()) {
+        document.getElementById("company_email").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const payload = collectPayload();
+      const resultBox = document.getElementById("resultBox");
+      const statusBox = document.getElementById("submitStatus");
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `<strong>مؤشر الجاهزية الذاتية:</strong> ${payload.readinessIndex}%<br><strong>البريد الإلكتروني للشركة:</strong> ${payload.companyEmail}`;
+
+      if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes("YOUR_DEPLOYMENT_ID")) {
+        statusBox.style.display = "block";
+        statusBox.style.background = "#fef9c3";
+        statusBox.style.border = "1px solid #fde047";
+        statusBox.style.color = "#854d0e";
+        statusBox.textContent = "تم احتساب المؤشر محلياً. يرجى وضع رابط Google Apps Script الفعلي داخل المتغير GOOGLE_SHEET_WEBHOOK_URL لتفعيل الإرسال التلقائي.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+      statusBox.style.display = "block";
+      statusBox.style.background = "#eff6ff";
+      statusBox.style.border = "1px solid #bfdbfe";
+      statusBox.style.color = "#1e40af";
+      statusBox.textContent = "جاري إرسال البيانات إلى Google Sheets...";
+
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        statusBox.style.background = "#ecfdf5";
+        statusBox.style.border = "1px solid #a7f3d0";
+        statusBox.style.color = "#065f46";
+        statusBox.textContent = "تم إرسال الاستمارة وحفظ الرد في Google Sheets بنجاح.";
+      } catch (err) {
+        statusBox.style.background = "#fef2f2";
+        statusBox.style.border = "1px solid #fecaca";
+        statusBox.style.color = "#991b1b";
+        statusBox.textContent = "تعذر الإرسال التلقائي. يمكنك استخدام زر تصدير CSV أو JSON كنسخة احتياطية.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "حساب المؤشر وإرسال الاستمارة";
+      }
+    });
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (!validateRequired()) return;
+      downloadFile(JSON.stringify(collectPayload(), null, 2), "diagnostic_compliance.json", "application/json;charset=utf-8");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!validateRequired()) return;
+      const p = collectPayload();
+      const flat = {
+        company_email: p.companyEmail,
+        fill_date: p.fillDate,
+        city: p.city,
+        readiness_index: p.readinessIndex,
+        ...Object.fromEntries(
+          Object.entries(p.answers).map(([k, v]) => [k, Array.isArray(v) ? v.join(" | ") : v])
+        )
+      };
+      const headers = Object.keys(flat);
+      const values = headers.map(h => `"${String(flat[h] ?? "").replace(/"/g, '""')}"`);
+      const csv = "\uFEFF" + headers.join(",") + "\n" + values.join(",");
+      downloadFile(csv, "diagnostic_compliance.csv", "text/csv;charset=utf-8");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("submitStatus").style.display = "none";
+      document.querySelectorAll(".error-msg").forEach(el => el.style.display = "none");
+      setTimeout(() => { q19Count.textContent = "0"; }, 0);
+    });
+  </script>
+</body>
+</html>
