@@ -1,366 +1,548 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استمارة التشخيص المهني لمسؤولي الامتثال — طنجة وأصيلة</title>
+  <title>استمارة التشخيص المهني لمسؤولي الامتثال</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --primary: #0f4c3a;
+      --primary-hover: #0b3a2c;
+      --bg: #f3f6f4;
       --card: #ffffff;
-      --ink: #17202a;
-      --muted: #566573;
-      --accent: #0f5c4c;
-      --accent-soft: #e8f3f0;
-      --border: #d5dce3;
-      --warn: #8a4b08;
-      --warn-bg: #fef5e7;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --danger: #dc2626;
+      --note-bg: #fef9e7;
+      --note-border: #f5d061;
     }
+
     * { box-sizing: border-box; }
+
     body {
-      margin: 0;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      line-height: 1.6;
     }
-    .container { max-width: 920px; margin: 24px auto 64px; padding: 0 16px; }
-    .hero, .section {
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
-    .hero { border-top: 5px solid var(--accent); }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--accent); }
-    h2 { margin: 0 0 14px; font-size: 1.12rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .meta-org { font-weight: 700; color: var(--ink); }
-    .note {
-      background: var(--warn-bg);
-      border-right: 4px solid var(--warn);
-      padding: 10px 14px;
-      border-radius: 6px;
+
+    .header-card {
+      text-align: center;
+      border-top: 5px solid var(--primary);
+    }
+
+    .org-title {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+
+    .intro-text {
       font-size: 0.93rem;
-      margin-top: 12px;
+      color: var(--text);
+      margin: 0;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .field { margin-bottom: 14px; }
-    label.q-title { display: block; font-weight: 600; margin-bottom: 6px; }
-    input[type="text"], input[type="date"], select {
+
+    .card h2 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .required::after {
+      content: " *";
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
+      font-family: inherit;
       font-size: 0.95rem;
-      background: #fff;
+      background-color: #fff;
     }
-    .opt {
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.12);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      border: 1px solid transparent;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #e5e7eb;
       border-radius: 8px;
       cursor: pointer;
+      font-size: 0.94rem;
+      background: #fafafa;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .opt:hover { background: var(--accent-soft); border-color: #bfe0d8; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    button { border: none; border-radius: 8px; padding: 11px 18px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: #e5e8eb; color: var(--ink); }
-    .btn-outline { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
-    .summary-box {
+
+    .option-item:hover {
+      background: #f0f5f3;
+      border-color: #a7c4b8;
+    }
+
+    .option-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .counter-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.84rem;
+      margin-top: 5px;
       display: none;
-      background: var(--accent-soft);
-      border: 1px solid #9fd0c4;
-      border-radius: 12px;
-      padding: 18px 22px;
-      margin-top: 18px;
     }
-    .counter { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-    .err { color: #b00020; font-size: 0.88rem; margin-top: 4px; display: none; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    button:hover { opacity: 0.92; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1 1 100%;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      flex: 1 1 45%;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      flex: 1 1 100%;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="hero">
-      <div class="meta-org">الجمعية المحلية لشركات صرف العملات طنجة–أصيلة — المكتب المسير</div>
+    <!-- الترويسة -->
+    <div class="card header-card">
+      <p class="org-title">الجمعية المحلية لشركات صرف العملات طنجة – أصيلة – المكتب المسير</p>
       <h1>استمارة التشخيص المهني لمسؤولي الامتثال</h1>
-      <p>قطاع صرف العملات بطنجة وأصيلة — تشمل محاور <strong>ANRF</strong> و<strong>CNASNU</strong> و<strong>مكتب الصرف (Office des Changes)</strong> ومنصة <strong>SARF</strong> والجاهزية للزيارات الرقابية.</p>
-      <div class="note">
-        <strong>تنبيه السرية:</strong> يُرجى اختيار الرمز السري المخصص لشركتكم (<code>TA-26-001</code> إلى <code>TA-26-055</code>) فقط دون إدراج أي أسماء شركات أو بيانات عملاء أو تصريحات بالاشتباه.
-      </div>
+      <p class="intro-text">
+        قطاع صرف العملات بطنجة وأصيلة – تشمل محاور ANRF وCNASNU ومكتب الصرف (Office des Changes) ومنصة SARF والجاهزية للزيارات الرقابية.
+      </p>
     </div>
 
-    <form id="diagForm" novalidate>
-      <div class="section">
+    <form id="diagnosticForm" novalidate>
+      <!-- البيانات التعريفية (المعدّلة فقط) -->
+      <section class="card">
         <h2>البيانات التعريفية</h2>
-        <div class="grid-2">
-          <div class="field">
-            <label class="q-title" for="companyCode">الرمز السري للشركة *</label>
-            <select id="companyCode" name="companyCode" required>
-              <option value="">— اختر الرمز السري —</option>
-            </select>
+
+        <div class="field">
+          <label for="fill_date" class="field-label required">تاريخ تعبئة الاستمارة</label>
+          <input type="date" id="fill_date" name="fill_date" required />
+          <div class="error-msg" id="dateError">يرجى تحديد تاريخ تعبئة الاستمارة.</div>
+        </div>
+
+        <div class="field">
+          <label for="company_email" class="field-label required">البريد الإلكتروني لشركة صرف العملات</label>
+          <input
+            type="email"
+            id="company_email"
+            name="company_email"
+            placeholder="example@exchange-company.ma"
+            required
+          />
+          <div class="error-msg" id="emailError">يرجى إدخال بريد إلكتروني صحيح لشركة صرف العملات.</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label required">المدينة</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="city" value="طنجة" required /> طنجة</label>
+            <label class="option-item"><input type="radio" name="city" value="أصيلة" /> أصيلة</label>
+            <label class="option-item"><input type="radio" name="city" value="أخرى" /> أخرى</label>
           </div>
-          <div class="field">
-            <label class="q-title" for="fillDate">تاريخ تعبئة الاستمارة *</label>
-            <input id="fillDate" name="fillDate" type="date" required />
-          </div>
-          <div class="field">
-            <label class="q-title" for="officerName">اسم مسؤول الامتثال (اختياري)</label>
-            <input id="officerName" name="officerName" type="text" />
-          </div>
-          <div class="field">
-            <label class="q-title">المدينة *</label>
-            <label class="opt"><input type="radio" name="city" value="طنجة" required /> طنجة</label>
-            <label class="opt"><input type="radio" name="city" value="أصيلة" /> أصيلة</label>
-            <label class="opt"><input type="radio" name="city" value="أخرى" /> أخرى</label>
+          <div class="error-msg" id="cityError">يرجى اختيار المدينة.</div>
+        </div>
+      </section>
+
+      <!-- المحور الأول -->
+      <section class="card">
+        <h2>المحور الأول: المعلومات المهنية والتأهيل</h2>
+
+        <div class="field">
+          <span class="field-label">1. ما صفتكم المهنية داخل الشركة؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q1" value="مسؤول الامتثال الرئيسي" /> مسؤول الامتثال الرئيسي</label>
+            <label class="option-item"><input type="radio" name="q1" value="مسؤول الامتثال المساعد" /> مسؤول الامتثال المساعد</label>
+            <label class="option-item"><input type="radio" name="q1" value="مسؤول الامتثال مع مهام أخرى" /> مسؤول الامتثال مع مهام أخرى</label>
+            <label class="option-item"><input type="radio" name="q1" value="مكلف بالامتثال دون تعيين رسمي" /> مكلف بالامتثال دون تعيين رسمي</label>
           </div>
         </div>
-      </div>
 
-      <div id="questionsContainer"></div>
-
-      <div class="section">
-        <h2>إرسال الاستمارة وحفظ النسخة</h2>
-        <div class="actions">
-          <button type="submit" class="btn-primary">حساب المؤشر وإرسال الاستمارة</button>
-          <button type="button" id="exportCsvBtn" class="btn-outline">تصدير CSV (احتياطي)</button>
-          <button type="button" id="exportJsonBtn" class="btn-outline">تصدير JSON (احتياطي)</button>
-          <button type="reset" class="btn-secondary">إعادة تعيين</button>
+        <div class="field">
+          <span class="field-label">2. ما مدة خبرتكم في مجال الامتثال؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q2" value="أقل من سنة" /> أقل من سنة</label>
+            <label class="option-item"><input type="radio" name="q2" value="من سنة إلى أقل من 3 سنوات" /> من سنة إلى أقل من 3 سنوات</label>
+            <label class="option-item"><input type="radio" name="q2" value="من 3 إلى 5 سنوات" /> من 3 إلى 5 سنوات</label>
+            <label class="option-item"><input type="radio" name="q2" value="أكثر من 5 سنوات" /> أكثر من 5 سنوات</label>
+          </div>
         </div>
-        <div id="formError" class="err">يرجى استكمال الحقول الإلزامية والتأكد من عدم تجاوز 3 اختيارات في السؤال 20.</div>
-      </div>
-    </form>
 
-    <div id="summaryBox" class="summary-box"></div>
-  </div>
+        <div class="field">
+          <span class="field-label">3. هل استفدتم من تكوين متخصص في مكافحة غسل الأموال وتمويل الإرهاب؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q3" value="نعم، تكوين نظري وتطبيقي" data-score="100" /> نعم، تكوين نظري وتطبيقي</label>
+            <label class="option-item"><input type="radio" name="q3" value="نعم، تكوين نظري فقط" data-score="60" /> نعم، تكوين نظري فقط</label>
+            <label class="option-item"><input type="radio" name="q3" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+      </section>
 
-  <script>
-    // ضع رابط Google Apps Script (Web App) هنا بين علامتي التنصيص عندما تجهزه
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz3iXQ_UxWtmG1jHsuhvdlD9nBkgQLKGFG2fJ5ZA1khgGyOKNituGnXfhDIeneoYb9lcw/exec";
+      <!-- المحور الثاني -->
+      <section class="card">
+        <h2>المحور الثاني: الاستقلالية والموارد المهنية</h2>
 
-    const COMPANY_CODES = Array.from({ length: 55 }, (_, i) =>
-      `TA-26-${String(i + 1).padStart(3, "0")}`
-    );
-    const codeSelect = document.getElementById("companyCode");
-    COMPANY_CODES.forEach(code => {
-      const opt = document.createElement("option");
-      opt.value = code;
-      opt.textContent = code;
-      codeSelect.appendChild(opt);
-    });
+        <div class="field">
+          <span class="field-label">4. هل تتوفرون على الصلاحيات والموارد اللازمة لأداء مهام الامتثال باستقلالية؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q4" value="نعم، بشكل كاف" data-score="100" /> نعم، بشكل كاف</label>
+            <label class="option-item"><input type="radio" name="q4" value="جزئياً" data-score="50" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q4" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
 
-    const SECTIONS = [
-      {
-        title: "المحور الأول: المعلومات المهنية والتأهيل",
-        questions: [
-          { id: "q1", label: "1. ما صفتكم المهنية داخل الشركة؟", type: "radio", opts: ["مسؤول الامتثال الرئيسي", "مسؤول الامتثال المساعد", "مسؤول الامتثال مع مهام أخرى", "مكلف بالامتثال دون تعيين رسمي"] },
-          { id: "q2", label: "2. ما مدة خبرتكم في مجال الامتثال؟", type: "radio", opts: ["أقل من سنة", "من سنة إلى أقل من 3 سنوات", "من 3 إلى 5 سنوات", "أكثر من 5 سنوات"] },
-          { id: "q3", label: "3. هل استفدتم من تكوين متخصص في مكافحة غسل الأموال وتمويل الإرهاب؟", type: "radio", opts: ["نعم، تكوين نظري وتطبيقي", "نعم، تكوين نظري فقط", "لا"] }
-        ]
-      },
-      {
-        title: "المحور الثاني: الاستقلالية والموارد المهنية",
-        questions: [
-          { id: "q4", label: "4. هل تتوفرون على الصلاحيات والموارد اللازمة لأداء مهام الامتثال باستقلالية؟", type: "radio", score: true, opts: ["نعم، بشكل كافٍ", "جزئياً", "لا"] },
-          { id: "q5", label: "5. هل تتعاون إدارة الشركة والموظفون معكم في تطبيق إجراءات الامتثال وتنفيذ توصياتكم؟", type: "radio", score: true, opts: ["نعم", "جزئياً", "لا"] }
-        ]
-      },
-      {
-        title: "المحور الثالث: المعرفة القانونية وتقييم المخاطر",
-        questions: [
-          { id: "q6", label: "6. كيف تقيمون معرفتكم بالنصوص القانونية والتنظيمية المتعلقة بمكافحة غسل الأموال وتمويل الإرهاب ونشاط صرف العملات؟", type: "radio", score: true, opts: ["جيدة", "متوسطة", "ضعيفة", "أحتاج إلى تكوين متخصص"] },
-          { id: "q7", label: "7. هل تستطيعون إعداد وتحيين خريطة مخاطر الشركة وربط نتائجها بإجراءات المراقبة؟", type: "radio", score: true, opts: ["نعم، باستقلالية", "نعم، بمساعدة تقنية", "جزئياً", "لا"] }
-        ]
-      },
-      {
-        title: "المحور الرابع: معرفة العميل ومراقبة العمليات",
-        questions: [
-          { id: "q8", label: "8. هل تتحكمون في إجراءات معرفة العميل والتحقق من هويته وتحديد المستفيد الفعلي والأشخاص المعرضين سياسياً؟", type: "radio", score: true, opts: ["نعم، بشكل جيد", "جزئياً", "لا", "أحتاج إلى تكوين تطبيقي"] },
-          { id: "q9", label: "9. هل تستطيعون اكتشاف العمليات غير الاعتيادية وتحليل مؤشرات الاشتباه وتوثيق نتائج التحليل؟", type: "radio", score: true, opts: ["نعم، باستقلالية", "نعم، بمساعدة", "جزئياً", "لا"] }
-        ]
-      },
-      {
-        title: "المحور الخامس: التعامل مع الهيئة الوطنية للمعلومات المالية (ANRF)",
-        questions: [
-          { id: "q10", label: "10. هل تعرفون اختصاصات ANRF والالتزامات المرتبطة بالتصريح بالاشتباه؟", type: "radio", score: true, opts: ["نعم، بشكل جيد", "معرفة متوسطة", "معرفة محدودة", "لا"] },
-          { id: "q11", label: "11. هل تتقنون الإجراءات العملية لإعداد التصريح بالاشتباه وإرساله عبر القنوات المعتمدة، مع احترام السرية القانونية؟", type: "radio", score: true, opts: ["نعم، بشكل كامل", "جزئياً", "أعرف الإجراءات نظرياً فقط", "لا، أحتاج إلى تكوين تطبيقي"] },
-          { id: "q12", label: "12. إذا واجهتم حالة تتضمن مؤشرات جدية للاشتباه، هل تستطيعون تحليلها وتوثيقها واتخاذ الإجراءات المناسبة؟", type: "radio", score: true, opts: ["نعم، باستقلالية", "نعم، بمساعدة مهنية", "جزئياً", "لا"] }
-        ]
-      },
-      {
-        title: "المحور السادس: التعامل مع اللجنة الوطنية (CNASNU)",
-        questions: [
-          { id: "q13", label: "13. هل تعرفون اختصاصات CNASNU والالتزامات المرتبطة بالعقوبات المالية المستهدفة؟", type: "radio", score: true, opts: ["نعم، بشكل جيد", "معرفة متوسطة", "معرفة محدودة", "لا"] },
-          { id: "q14", label: "14. هل تعرفون كيفية الاطلاع على قوائم العقوبات المالية المستهدفة وتحيينها والتحقق من الأسماء المدرجة فيها؟", type: "radio", score: true, opts: ["نعم، وأستطيع القيام بذلك عملياً", "أعرف الإجراءات نظرياً", "جزئياً", "لا"] },
-          { id: "q15", label: "15. إذا ظهر تطابق محتمل بين بيانات عميل وإحدى قوائم العقوبات، هل تعرفون كيفية التعامل مع الحالة؟", type: "radio", score: true, opts: ["نعم، بشكل كامل", "جزئياً", "أحتاج إلى مساعدة تقنية أو قانونية", "لا"] }
-        ]
-      },
-      {
-        title: "المحور السابع: التعامل مع مكتب الصرف (Office des Changes)",
-        questions: [
-          { id: "q16_oc", label: "16-أ. ما مدى إلمامكم بالتعليمات والدوريات التنظيمية لمكتب الصرف المؤطرة لنشاط الصرف اليدوي؟", type: "radio", score: true, opts: ["مرتفع", "متوسط", "محدود", "أحتاج إلى تحيين وتكوين"] },
-          { id: "q17_oc", label: "16-ب. هل تتحكمون في الالتزامات التشغيلية المرتبطة بمكتب الصرف (سقوف الصرف، الوثائق، إشعارات التغيير، الآجال)؟", type: "radio", score: true, opts: ["نعم، باستقلالية", "نعم، بمساعدة", "جزئياً", "لا"] },
-          { id: "q18_oc", label: "16-ج. كيف تقيمون جاهزيتكم للرد على طلبات المعلومات أو الملاحظات أو التفتيش الميداني لمكتب الصرف؟", type: "radio", score: true, opts: ["جاهز بدرجة مرتفعة", "جاهز بدرجة متوسطة", "أحتاج إلى دعم", "غير جاهز حالياً"] }
-        ]
-      },
-      {
-        title: "المحور الثامن: استعمال منصة SARF والمراقبة الداخلية",
-        questions: [
-          { id: "q16", label: "17. كيف تقيمون قدرتكم على استعمال منصة SARF ومراقبة جودة البيانات واستغلالها في تحليل المخاطر؟", type: "radio", score: true, opts: ["جيدة جداً", "جيدة", "متوسطة", "ضعيفة"] },
-          { id: "q17", label: "18. هل تستطيعون إعداد تقارير المراقبة الداخلية وتتبع الاختلالات والإجراءات التصحيحية؟", type: "radio", score: true, opts: ["نعم، باستقلالية", "نعم، بمساعدة", "جزئياً", "لا"] }
-        ]
-      },
-      {
-        title: "المحور التاسع: الاستعداد للزيارات الرقابية",
-        questions: [
-          { id: "q18", label: "19. كيف تقيمون جاهزيتكم المهنية للمشاركة في زيارة رقابية وتقديم الوثائق وشرح منظومة الامتثال؟", type: "radio", score: true, opts: ["جاهز بدرجة مرتفعة", "جاهز بدرجة متوسطة", "أحتاج إلى دعم وتكوين إضافي", "غير جاهز حالياً"] }
-        ]
-      },
-      {
-        title: "المحور العاشر: الاحتياجات المهنية والتكوينية",
-        questions: [
-          {
-            id: "q19", label: "20. ما أهم ثلاثة مجالات تحتاجون فيها إلى تكوين أو مواكبة مهنية؟ (بحد أقصى 3 اختيارات)",
-            type: "checkbox", max: 3,
-            opts: [
-              "الإطار القانوني والتنظيمي", "إعداد وتحيين خريطة المخاطر", "معرفة العميل والمستفيد الفعلي",
-              "مراقبة العمليات وتحليل الاشتباه", "إجراءات التصريح والتعامل مع ANRF",
-              "العقوبات المالية المستهدفة والتعامل مع CNASNU", "الالتزامات التنظيمية والرقابية لمكتب الصرف (Office des Changes)",
-              "استعمال منصة SARF", "المراقبة الداخلية وإعداد التقارير", "الاستعداد للزيارات الرقابية"
-            ]
-          },
-          { id: "q19_other", label: "20-ب. مجالات أخرى (اختياري)", type: "text" },
-          {
-            id: "q20", label: "21. ما أهم أشكال الدعم التي تنتظرونها من الجمعية المحلية؟",
-            type: "checkbox",
-            opts: [
-              "تنظيم دورات تكوينية متخصصة", "تنظيم ورشات تطبيقية حول ANRF وCNASNU ومكتب الصرف",
-              "إعداد دليل عملي لمسؤول الامتثال", "توفير نماذج موحدة لخريطة المخاطر وتقارير المراقبة",
-              "تنظيم لقاءات مهنية لتبادل التجارب", "توفير مواكبة تقنية وقانونية",
-              "تنظيم محاكاة للزيارات الرقابية", "إنشاء مكتبة رقمية للنصوص والمراجع المهنية"
-            ]
-          },
-          { id: "q20_other", label: "21-ب. اقتراحات أخرى للدعم (اختياري)", type: "text" }
-        ]
-      }
-    ];
+        <div class="field">
+          <span class="field-label">5. هل تتعاون إدارة الشركة والموظفون معكم في تطبيق إجراءات الامتثال وتنفيذ توصياتكم؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q5" value="نعم" data-score="100" /> نعم</label>
+            <label class="option-item"><input type="radio" name="q5" value="جزئياً" data-score="50" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q5" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+      </section>
 
-    const container = document.getElementById("questionsContainer");
-    SECTIONS.forEach(sec => {
-      const box = document.createElement("div");
-      box.className = "section";
-      box.innerHTML = `<h2>${sec.title}</h2>`;
-      sec.questions.forEach(q => {
-        const wrap = document.createElement("div");
-        wrap.className = "field";
-        wrap.innerHTML = `<label class="q-title">${q.label}</label>`;
-        if (q.type === "text") {
-          wrap.innerHTML += `<input type="text" name="${q.id}" />`;
-        } else {
-          q.opts.forEach((opt, idx) => {
-            const req = (q.type === "radio" && idx === 0) ? "required" : "";
-            wrap.innerHTML += `<label class="opt"><input type="${q.type}" name="${q.id}" value="${opt}" ${req} /> ${opt}</label>`;
-          });
-          if (q.max) wrap.innerHTML += `<div class="counter" id="cnt_${q.id}">المحدد: 0 / ${q.max}</div>`;
-        }
-        box.appendChild(wrap);
-      });
-      container.appendChild(box);
-    });
+      <!-- المحور الثالث -->
+      <section class="card">
+        <h2>المحور الثالث: المعرفة القانونية وتقييم المخاطر</h2>
 
-    document.addEventListener("change", e => {
-      if (e.target.name === "q19") {
-        const checked = [...document.querySelectorAll('input[name="q19"]:checked')];
-        if (checked.length > 3) {
-          e.target.checked = false;
-          alert("يُسمح باختيار 3 مجالات كحد أقصى.");
-        }
-        document.getElementById("cnt_q19").textContent = `المحدد: ${document.querySelectorAll('input[name="q19"]:checked').length} / 3`;
-      }
-    });
+        <div class="field">
+          <span class="field-label">6. كيف تقيمون معرفتكم بالنصوص القانونية والتنظيمية المتعلقة بمكافحة غسل الأموال وتمويل الإرهاب ونشاط صرف العملات؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q6" value="جيدة" data-score="100" /> جيدة</label>
+            <label class="option-item"><input type="radio" name="q6" value="متوسطة" data-score="60" /> متوسطة</label>
+            <label class="option-item"><input type="radio" name="q6" value="ضعيفة" data-score="20" /> ضعيفة</label>
+          </div>
+        </div>
 
-    function collectData() {
-      const form = document.getElementById("diagForm");
-      const data = {
-        companyCode: form.companyCode.value,
-        fillDate: form.fillDate.value,
-        officerName: form.officerName.value.trim(),
-        city: form.city.value,
-        answers: {}
-      };
-      let scoreSum = 0, scoreCount = 0;
-      SECTIONS.forEach(sec => sec.questions.forEach(q => {
-        if (q.type === "text") {
-          data.answers[q.id] = form[q.id].value.trim();
-        } else if (q.type === "radio") {
-          const checked = form.querySelector(`input[name="${q.id}"]:checked`);
-          data.answers[q.id] = checked ? checked.value : "";
-          if (q.score && checked) {
-            const idx = q.opts.indexOf(checked.value);
-            const pts = Math.max(1, q.opts.length - idx);
-            scoreSum += (pts / q.opts.length) * 100;
-            scoreCount++;
-          }
-        } else {
-          data.answers[q.id] = [...form.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i => i.value);
-        }
-      }));
-      data.readinessIndex = scoreCount ? Math.round(scoreSum / scoreCount) : 0;
-      return data;
-    }
+        <div class="field">
+          <span class="field-label">7. هل تستطيعون إعداد وتحيين خريطة مخاطر الشركة وربط نتائجها بإجراءات المراقبة؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q7" value="نعم، باستقلالية" data-score="100" /> نعم، باستقلالية</label>
+            <label class="option-item"><input type="radio" name="q7" value="نعم، بمساعدة تقنية" data-score="70" /> نعم، بمساعدة تقنية</label>
+            <label class="option-item"><input type="radio" name="q7" value="جزئياً" data-score="40" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q7" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+      </section>
 
-    function downloadFile(content, filename, type) {
-      const blob = new Blob(["\uFEFF" + content], { type });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
+      <!-- المحور الرابع -->
+      <section class="card">
+        <h2>المحور الرابع: معرفة العميل ومراقبة العمليات</h2>
 
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const d = collectData();
-      downloadFile(JSON.stringify(d, null, 2), `${d.companyCode || "diagnostic"}.json`, "application/json;charset=utf-8");
-    });
+        <div class="field">
+          <span class="field-label">8. هل تتحكمون في إجراءات معرفة العميل والتحقق من هويته وتحديد المستفيد الفعلي والأشخاص المعرضين سياسياً؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q8" value="نعم، بشكل جيد" data-score="100" /> نعم، بشكل جيد</label>
+            <label class="option-item"><input type="radio" name="q8" value="جزئياً" data-score="50" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q8" value="لا" data-score="0" /> لا</label>
+            <label class="option-item"><input type="radio" name="q8" value="أحتاج إلى تكوين تطبيقي" data-score="20" /> أحتاج إلى تكوين تطبيقي</label>
+          </div>
+        </div>
 
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const d = collectData();
-      const flat = { companyCode: d.companyCode, fillDate: d.fillDate, city: d.city, readinessIndex: d.readinessIndex, ...d.answers };
-      const headers = Object.keys(flat);
-      const row = headers.map(k => `"${String(Array.isArray(flat[k]) ? flat[k].join(" | ") : flat[k]).replace(/"/g, '""')}"`);
-      downloadFile(`${headers.join(",")}\n${row.join(",")}`, `${d.companyCode || "diagnostic"}.csv`, "text/csv;charset=utf-8");
-    });
+        <div class="field">
+          <span class="field-label">9. هل تستطيعون اكتشاف العمليات غير الاعتيادية وتحليل مؤشرات الاشتباه وتوثيق نتائج التحليل؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q9" value="نعم، باستقلالية" data-score="100" /> نعم، باستقلالية</label>
+            <label class="option-item"><input type="radio" name="q9" value="نعم، بمساعدة مهنية" data-score="70" /> نعم، بمساعدة مهنية</label>
+            <label class="option-item"><input type="radio" name="q9" value="جزئياً" data-score="40" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q9" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+      </section>
 
-    document.getElementById("diagForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      const errEl = document.getElementById("formError");
-      if (!e.target.checkValidity()) { errEl.style.display = "block"; return; }
-      errEl.style.display = "none";
-      const d = collectData();
-      const box = document.getElementById("summaryBox");
-      box.style.display = "block";
-      box.innerHTML = `<strong>تم احتساب مؤشر الجاهزية الذاتية: ${d.readinessIndex}%</strong> (الرمز: ${d.companyCode}).`;
-      if (WEBHOOK_URL) {
-        try {
-          await fetch(WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(d)
-          });
-          box.innerHTML += `<br/>✅ تم إرسال الاستمارة بنجاح إلى سجل الجمعية.`;
-        } catch (_) {
-          box.innerHTML += `<br/>⚠️ تعذر الإرسال المباشر؛ يرجى استعمال زر <strong>تصدير CSV (احتياطي)</strong> وإرساله للإدارة.`;
-        }
-      } else {
-        box.innerHTML += `<br/>ℹ️ يمكنك الآن حفظ نسختك عبر زر <strong>تصدير CSV (احتياطي)</strong> أو <strong>تصدير JSON (احتياطي)</strong>.`;
-      }
-    });
-  </script>
-</body>
-</html>
+      <!-- المحور الخامس -->
+      <section class="card">
+        <h2>المحور الخامس: التعامل مع الهيئة الوطنية للمعلومات المالية (ANRF)</h2>
+
+        <div class="field">
+          <span class="field-label">10. هل تعرفون اختصاصات ANRF والالتزامات المرتبطة بالتصريح بالاشتباه؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q10" value="نعم، بشكل جيد" data-score="100" /> نعم، بشكل جيد</label>
+            <label class="option-item"><input type="radio" name="q10" value="معرفة متوسطة" data-score="60" /> معرفة متوسطة</label>
+            <label class="option-item"><input type="radio" name="q10" value="معرفة محدودة" data-score="30" /> معرفة محدودة</label>
+            <label class="option-item"><input type="radio" name="q10" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">11. هل تتقنون الإجراءات العملية لإعداد التصريح بالاشتباه وإرساله عبر القنوات المعتمدة، مع احترام السرية القانونية؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q11" value="نعم، بشكل كامل" data-score="100" /> نعم، بشكل كامل</label>
+            <label class="option-item"><input type="radio" name="q11" value="جزئياً" data-score="50" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q11" value="أعرف الإجراءات نظرياً فقط" data-score="30" /> أعرف الإجراءات نظرياً فقط</label>
+            <label class="option-item"><input type="radio" name="q11" value="لا، أحتاج إلى تكوين تطبيقي" data-score="0" /> لا، أحتاج إلى تكوين تطبيقي</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">12. إذا واجهتم حالة تتضمن مؤشرات جدية للاشتباه، هل تستطيعون تحليلها وتوثيقها واتخاذ الإجراءات المناسبة؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q12" value="نعم، باستقلالية" data-score="100" /> نعم، باستقلالية</label>
+            <label class="option-item"><input type="radio" name="q12" value="نعم، بمساعدة مهنية" data-score="70" /> نعم، بمساعدة مهنية</label>
+            <label class="option-item"><input type="radio" name="q12" value="جزئياً" data-score="40" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q12" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المحور السادس -->
+      <section class="card">
+        <h2>المحور السادس: التعامل مع اللجنة الوطنية (CNASNU)</h2>
+
+        <div class="field">
+          <span class="field-label">13. هل تعرفون اختصاصات CNASNU والالتزامات المرتبطة بالعقوبات المالية المستهدفة؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q13" value="نعم، بشكل جيد" data-score="100" /> نعم، بشكل جيد</label>
+            <label class="option-item"><input type="radio" name="q13" value="معرفة متوسطة" data-score="60" /> معرفة متوسطة</label>
+            <label class="option-item"><input type="radio" name="q13" value="معرفة محدودة" data-score="30" /> معرفة محدودة</label>
+            <label class="option-item"><input type="radio" name="q13" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">14. هل تعرفون كيفية الاطلاع على قوائم العقوبات المالية المستهدفة وتحيينها والتحقق من الأسماء المدرجة فيها؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q14" value="نعم، وأستطيع القيام بذلك عملياً" data-score="100" /> نعم، وأستطيع القيام بذلك عملياً</label>
+            <label class="option-item"><input type="radio" name="q14" value="أعرف الإجراءات نظرياً" data-score="50" /> أعرف الإجراءات نظرياً</label>
+            <label class="option-item"><input type="radio" name="q14" value="جزئياً" data-score="30" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q14" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">15. هل تعرفون الإجراءات الواجب اتباعها عند وجود تطابق محتمل أو مؤكد مع لوائح العقوبات المالية المستهدفة؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q15" value="نعم، بشكل جيد" data-score="100" /> نعم، بشكل جيد</label>
+            <label class="option-item"><input type="radio" name="q15" value="جزئياً" data-score="50" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q15" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المحور السابع -->
+      <section class="card">
+        <h2>المحور السابع: التعامل مع مكتب الصرف (Office des Changes)</h2>
+
+        <div class="field">
+          <span class="field-label">16-أ. كيف تقيمون معرفتكم بالالتزامات التنظيمية لمكتب الصرف؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q16_oc" value="جيد" data-score="100" /> جيد</label>
+            <label class="option-item"><input type="radio" name="q16_oc" value="متوسط" data-score="60" /> متوسط</label>
+            <label class="option-item"><input type="radio" name="q16_oc" value="محدود" data-score="30" /> محدود</label>
+            <label class="option-item"><input type="radio" name="q16_oc" value="أحتاج إلى تحيين وتكوين" data-score="10" /> أحتاج إلى تحيين وتكوين</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">16-ب. هل تتحكمون في الالتزامات التشغيلية المرتبطة بمكتب الصرف (سقوف الصرف، الوثائق، إشعارات التغيير، الآجال)؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q17_oc" value="نعم، باستقلالية" data-score="100" /> نعم، باستقلالية</label>
+            <label class="option-item"><input type="radio" name="q17_oc" value="نعم، بمساعدة" data-score="70" /> نعم، بمساعدة</label>
+            <label class="option-item"><input type="radio" name="q17_oc" value="جزئياً" data-score="40" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q17_oc" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">16-ج. كيف تقيمون جاهزيتكم للرد على طلبات المعلومات أو الملاحظات أو التفتيش الميداني لمكتب الصرف؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q18_oc" value="جاهز بدرجة مرتفعة" data-score="100" /> جاهز بدرجة مرتفعة</label>
+            <label class="option-item"><input type="radio" name="q18_oc" value="جاهز بدرجة متوسطة" data-score="60" /> جاهز بدرجة متوسطة</label>
+            <label class="option-item"><input type="radio" name="q18_oc" value="أحتاج إلى دعم" data-score="30" /> أحتاج إلى دعم</label>
+            <label class="option-item"><input type="radio" name="q18_oc" value="غير جاهز حالياً" data-score="0" /> غير جاهز حالياً</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المحور الثامن -->
+      <section class="card">
+        <h2>المحور الثامن: استعمال منصة SARF والمراقبة الداخلية</h2>
+
+        <div class="field">
+          <span class="field-label">17. كيف تقيمون مستوى تحكمكم في استعمال منصة SARF؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q16" value="جيدة" data-score="100" /> جيدة</label>
+            <label class="option-item"><input type="radio" name="q16" value="متوسطة" data-score="60" /> متوسطة</label>
+            <label class="option-item"><input type="radio" name="q16" value="ضعيفة" data-score="20" /> ضعيفة</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">18. هل تستطيعون إعداد تقارير المراقبة الداخلية وتتبع الاختلالات والإجراءات التصحيحية؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q18" value="نعم، باستقلالية" data-score="100" /> نعم، باستقلالية</label>
+            <label class="option-item"><input type="radio" name="q18" value="نعم، بمساعدة" data-score="70" /> نعم، بمساعدة</label>
+            <label class="option-item"><input type="radio" name="q18" value="جزئياً" data-score="40" /> جزئياً</label>
+            <label class="option-item"><input type="radio" name="q18" value="لا" data-score="0" /> لا</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المحور التاسع -->
+      <section class="card">
+        <h2>المحور التاسع: الاستعداد للزيارات الرقابية</h2>
+
+        <div class="field">
+          <span class="field-label">19. كيف تقيمون جاهزيتكم المهنية للمشاركة في زيارة رقابية وتقديم الوثائق وشرح منظومة الامتثال؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="radio" name="q17" value="جاهز بدرجة مرتفعة" data-score="100" /> جاهز بدرجة مرتفعة</label>
+            <label class="option-item"><input type="radio" name="q17" value="جاهز بدرجة متوسطة" data-score="60" /> جاهز بدرجة متوسطة</label>
+            <label class="option-item"><input type="radio" name="q17" value="أحتاج إلى دعم وتكوين إضافي" data-score="30" /> أحتاج إلى دعم وتكوين إضافي</label>
+            <label class="option-item"><input type="radio" name="q17" value="غير جاهز حالياً" data-score="0" /> غير جاهز حالياً</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المحور العاشر -->
+      <section class="card">
+        <h2>المحور العاشر: الاحتياجات المهنية والتكوينية</h2>
+
+        <div class="field">
+          <span class="field-label">20. ما أهم ثلاثة مجالات تحتاجون فيها إلى تكوين أو مواكبة مهنية؟ (بحد أقصى 3 اختيارات)</span>
+          <div class="options-list" id="q19Group">
+            <label class="option-item"><input type="checkbox" name="q19" value="الإطار القانوني والتنظيمي" /> الإطار القانوني والتنظيمي</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="إعداد وتحيين خريطة المخاطر" /> إعداد وتحيين خريطة المخاطر</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="معرفة العميل والمستفيد الفعلي" /> معرفة العميل والمستفيد الفعلي</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="مراقبة العمليات وتحليل الاشتباه" /> مراقبة العمليات وتحليل الاشتباه</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="إجراءات التصريح والتعامل مع ANRF" /> إجراءات التصريح والتعامل مع ANRF</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="العقوبات المالية المستهدفة والتعامل مع CNASNU" /> العقوبات المالية المستهدفة والتعامل مع CNASNU</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="الالتزامات التنظيمية والرقابية لمكتب الصرف (Office des Changes)" /> الالتزامات التنظيمية والرقابية لمكتب الصرف (Office des Changes)</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="استعمال منصة SARF" /> استعمال منصة SARF</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="المراقبة الداخلية وإعداد التقارير" /> المراقبة الداخلية وإعداد التقارير</label>
+            <label class="option-item"><input type="checkbox" name="q19" value="الاستعداد للزيارات الرقابية" /> الاستعداد للزيارات الرقابية</label>
+          </div>
+          <div class="counter-note">المحدد: <span id="q19Count">0</span> / 3</div>
+        </div>
+
+        <div class="field">
+          <label for="q19_other" class="field-label">20-ب. مجالات أخرى (اختياري)</label>
+          <textarea id="q19_other" name="q19_other" rows="2"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="field-label">21. ما أشكال الدعم التي تتوقعونها من الجمعية المحلية؟</span>
+          <div class="options-list">
+            <label class="option-item"><input type="checkbox" name="q20" value="إعداد دليل عملي لمسؤول الامتثال" /> إعداد دليل عملي لمسؤول الامتثال</label>
+            <label class="option-item"><input type="checkbox" name="q20" value="توفير نماذج موحدة لخريطة المخاطر وتقارير المراقبة" /> توفير نماذج موحدة لخريطة المخاطر وتقارير المراقبة</label>
+            <label class="option-
